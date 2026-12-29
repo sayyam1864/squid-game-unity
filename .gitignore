@@ -1,0 +1,41 @@
+# Unity generated
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+*_BurstDebugInformation_DoNotShip/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.pidb
+*.pdb
+*.mdb
+
+# Builds
+*.apk
+*.aab
+*.unitypackage
+
+# Hosting and OS
+.vercel
+.env*
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Written by the Unity test framework during builds
+/Assets/Resources/PerformanceTestRun*
+/Assets/Resources.meta

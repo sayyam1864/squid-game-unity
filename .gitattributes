@@ -1,0 +1,22 @@
+* text=auto
+
+*.cs text diff=csharp
+*.unity text eol=lf linguist-generated
+*.prefab text eol=lf linguist-generated
+*.mat text eol=lf linguist-generated
+*.asset -text linguist-generated
+*.anim text eol=lf linguist-generated
+*.controller text eol=lf linguist-generated
+*.meta text eol=lf linguist-generated
+*.playable text eol=lf linguist-generated
+
+*.fbx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.mp3 binary
+*.wav binary
+*.otf binary
+*.ttf binary
+*.br binary
+web/** linguist-generated

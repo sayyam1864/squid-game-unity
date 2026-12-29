@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Squid Game in Unity: play Level 1</title>
+  <meta name="description" content="Play Red Light, Green Light in your browser. A student fan project made in Unity 6.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1513'/%3E%3Cpath d='M16 7 26 25H6Z' fill='none' stroke='%23ff2f78' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+  <main id="stage">
+    <canvas id="unity-canvas" tabindex="-1" aria-label="Red Light, Green Light game"></canvas>
+
+    <section id="loader" aria-live="polite">
+      <p class="shapes" aria-hidden="true"><span class="circle"></span><span class="triangle"></span><span class="square"></span></p>
+      <h1>Red Light, Green Light</h1>
+      <p id="status">Loading Level 1&hellip;</p>
+      <div id="track" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
+      <button id="start" type="button" hidden>Load it anyway</button>
+      <dl>
+        <div><dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrow keys</dt><dd>Run</dd></div>
+        <div><dt>Mouse</dt><dd>Look around</dd></div>
+      </dl>
+      <p class="tip">Run while the doll faces away. Stop before she turns around.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Unofficial, non-commercial student fan project. Contains cartoon blood.</span>
+    <nav>
+      <button id="fullscreen" type="button" disabled>Full screen</button>
+      <a href="https://github.com/sayyam1864/squid-game-unity">Source on GitHub</a>
+    </nav>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById("unity-canvas");
+    const loader = document.getElementById("loader");
+    const status = document.getElementById("status");
+    const track = document.getElementById("track");
+    const bar = document.getElementById("bar");
+    const start = document.getElementById("start");
+    const fullscreen = document.getElementById("fullscreen");
+
+    const config = {
+      dataUrl: "Build/9b696a159f2cd1ea0ca1861643348323.data.br",
+      frameworkUrl: "Build/360654ab8ec7678be2520523b51d71d6.framework.js.br",
+      codeUrl: "Build/15bebfcd48d91ab591a29d6f29c1b2c2.wasm.br",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "DefaultCompany",
+      productName: "SquidGame",
+      productVersion: "0.1.0",
+      // Keep very sharp screens from slowing the game down.
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+      showBanner: (message, type) => { if (type === "error") fail(message); },
+    };
+
+    function fail(message) {
+      console.error(message);
+      loader.hidden = false;
+      track.hidden = true;
+      status.textContent = "The game could not start. Try the latest Chrome, Edge or Firefox on a computer.";
+    }
+
+    function load() {
+      start.hidden = true;
+      track.hidden = false;
+      status.textContent = "Loading Level 1\u2026";
+      const script = document.createElement("script");
+      script.src = "Build/7586d29e12cdb83ce30c386a6e6a44a3.loader.js";
+      script.onerror = () => fail("Loader script not found");
+      script.onload = () => createUnityInstance(canvas, config, (progress) => {
+        const percent = Math.round(progress * 100);
+        bar.style.width = percent + "%";
+        track.setAttribute("aria-valuenow", percent);
+      }).then((instance) => {
+        loader.hidden = true;
+        canvas.focus();
+        fullscreen.disabled = false;
+        fullscreen.onclick = () => { instance.SetFullscreen(1); canvas.focus(); };
+      }).catch(fail);
+      document.body.appendChild(script);
+    }
+
+    // Phones and tablets have no keyboard, so ask before a large download.
+    if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+      status.textContent = "This demo needs a keyboard. Please open it on a computer.";
+      track.hidden = true;
+      start.hidden = false;
+      start.onclick = load;
+    } else {
+      load();
+    }
+  </script>
+</body>
+</html>
