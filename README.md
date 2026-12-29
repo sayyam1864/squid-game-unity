@@ -11,6 +11,10 @@
 ![URP](https://img.shields.io/badge/Render-URP%2017-1F6FEB)
 ![Platforms](https://img.shields.io/badge/Runs%20on-Windows%20%7C%20Web-0B8A6A)
 
+### [▶ Play Level 1 in your browser: squid-game-unity.vercel.app](https://squid-game-unity.vercel.app)
+
+Use a computer with a keyboard. The first visit downloads about 37 MB.
+
 <img src="docs/screenshots/red-light.jpg" alt="Level 1 during Red Light: the doll faces the players and eliminated contestants lie on the sand" width="900">
 
 </div>
