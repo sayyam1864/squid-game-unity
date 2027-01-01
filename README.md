@@ -4,7 +4,7 @@
 
 **A 3D survival game in two levels: freeze on Red Light, then pick the right glass on the bridge.**
 
-🏆 **First prize, Inter-Semester Project Competition**, Game Development course, COMSATS University. Made by a student team.
+🏆 **First prize, Inter-Subject Project Competition** ([certificate](#award)), Game Development course, COMSATS University. Made by a student team.
 
 ![Unity](https://img.shields.io/badge/Unity-6.3%20LTS-000000?logo=unity&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-gameplay-512BD4)
@@ -44,6 +44,12 @@ Use a computer with a keyboard. The first visit downloads about 37 MB.
 | <img src="docs/screenshots/menu.jpg" alt="Main menu with Play and Quit buttons" width="300"> | <img src="docs/screenshots/green-light.jpg" alt="Contestants running towards the doll" width="300"> | <img src="docs/screenshots/red-light.jpg" alt="The doll watching the players" width="300"> |
 | **Cutscene** | **Glass Bridge** | **Mid-jump** |
 | <img src="docs/screenshots/cutscene.jpg" alt="Two characters talking in the cutscene" width="300"> | <img src="docs/screenshots/glass-bridge.jpg" alt="The glass bridge seen from the starting platform" width="300"> | <img src="docs/screenshots/glass-jump.jpg" alt="The player jumping between glass panels" width="300"> |
+
+## Award
+
+First position in Game Development at the Inter-Subject Project Competition, Department of Computer Science, COMSATS University Islamabad, Abbottabad Campus, on 18 December 2025.
+
+<img src="docs/certificate.jpeg" alt="First position certificate for Game Development" width="600">
 
 ## Controls
 
@@ -100,6 +106,10 @@ Install **Web Build Support** for the editor in Unity Hub, then choose **Tools >
 - The opening cutscene is not included, because its soundtrack came from the official trailer. **Play** goes straight to Level 1.
 - Unused asset packs were removed.
 - **Restart** in Level 2 now restarts Level 2. It used to load a different level.
+
+## About the commit history
+
+We built this as a group project during the semester. I uploaded this public copy later as a complete project, so its history starts with one large commit and doesn't show the earlier work.
 
 ## Credits
 
