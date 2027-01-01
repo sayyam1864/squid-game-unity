@@ -109,7 +109,7 @@ Install **Web Build Support** for the editor in Unity Hub, then choose **Tools >
 
 ## About the commit history
 
-We built this as a group project during the semester. I uploaded this public copy later as a complete project, so its history starts with one large commit and doesn't show the earlier work.
+We built this as a group project during the semester and used Unity Version Control to manage it. I uploaded this public copy to GitHub later as a complete project, so the history here starts with one large commit and doesn't show the earlier work.
 
 ## Credits
 
